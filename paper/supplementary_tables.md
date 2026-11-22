@@ -1,6 +1,6 @@
 # Supplementary tables
 
-Supplementary tables S1 to S22 and Figures S1 to S4 for "Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics" (SSAC 2027, Paper ID 353). Section and figure numbers refer to the paper.
+Supplementary tables S1 to S23 and Figures S1 to S4 for "Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics" (SSAC 2027, Paper ID 353). Section and figure numbers refer to the paper.
 
 
 **Table S1.** Split-half reliability on the original split with 95% CI (Spearman-Brown), and the median and 95% range over 1,000 random splits, for the quartile clutch scores and the leverage ratios.
@@ -455,6 +455,16 @@ Part 2, points and spreads in tennis terms. Top-quartile points are the serve (o
 | ATP return | 21.0 | 1,568 | 1.22 | 0.26 | 2.9 | 1.2 |
 | WTA serve | 17.9 | 1,156 | 1.88 | 0.34 | 1.9 | 1.4 |
 | WTA return | 17.9 | 1,143 | 1.31 | 0.24 | 1.9 | 1.5 |
+
+**Table S23.** Reliability of serve and return clutch under each attempted fix (summary for Section 4.3; random-split medians unless stated; criterion 0.70). Shrinkage is on the original split (unshrunk: 0.572, 0.231, 0.578, 0.055); chronological compares earlier with later matches.
+
+| Fix | ATP serve | ATP return | WTA serve | WTA return |
+|---|---|---|---|---|
+| None (main-text Table 1) | 0.53 | 0.24 | 0.41 | 0.27 |
+| Continuous leverage slope (Table S10) | 0.50 | 0.31 | 0.36 | 0.10 |
+| Adjusted for surface, best-of-5, date, opponent (Table S13) | 0.54 | 0.21 | 0.41 | 0.28 |
+| Empirical-Bayes shrinkage, original split (Table S5) | 0.59 | 0.37 | 0.62 | 0.13 |
+| Chronological split (Table S11) | 0.44 | 0.20 | 0.40 | 0.12 |
 
 ![Split-half reliability of clutch outcomes on every kind of shot, by tour](../results/figures/allshots_reliability_figure.png)
 
