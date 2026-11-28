@@ -6,7 +6,7 @@
 
 When a broadcaster says a player "raises their level on the big points," a number is usually behind the claim. Leverage-weighted metrics, descended from Morris's (1977) definition of a point's importance, are the standard way to produce it: weight each point by how much it moves the probability of winning the match (a break point at 5-5 in a deciding set matters far more than 40-0 on serve at 1-0 in the first), then ask whether a player wins more of the high-leverage points than the low-leverage ones. Tennis Abstract publishes such a metric, the Balanced Leverage Ratio (BLR), which compares the importance of the points a player wins with those they lose (Sackmann, Tennis Abstract), and a 2022 finalist paper at this conference (Seidl and Lucey, 2022) used leverage and momentum to find key moments in women's tennis.
 
-**In plain terms.** A *clutch score* is how much better a player does on the most important points than on the least important. *Reliability* asks whether a score repeats: rate players from half their matches, then again from the other half; a reliability of 0.70 or more means the two rankings mostly agree, and 0 means they agree no better than chance. *Entropy* is how hard a player's shot patterns are to predict: a low-entropy player hits the same wing and direction after a given shot almost every time, a high-entropy player mixes them.
+**In plain terms.** A *clutch score* is how much better a player does on the most important points than on the least important. *Reliability* asks whether a score repeats: rate players from half their matches, then again from the other half; a reliability of 0.70 or more means the two rankings mostly agree, and 0 means they agree no better than chance. An *interval* is the span of values the data cannot rule out; the wider it is, the less one number can be trusted. *Entropy* is how hard a player's shot patterns are to predict: a low-entropy player hits the same wing and direction after a given shot almost every time, a high-entropy player mixes them.
 
 **What we find.** In Match Charting Project data for 91 ATP and 55 WTA players, differences in clutch are small and too noisy to rate individual players.
 
@@ -26,7 +26,7 @@ Two questions drive the paper: can these metrics be measured reliably, and does 
 
 ## 2. Related work
 
-Recursive win-probability models following Morris (1977) are standard (Klaassen and Magnus, 2003; Barnett and Clarke, 2005; Newton and Keller, 2005). Klaassen and Magnus (2001) showed that points are close enough to independent that a constant server point-win probability is a reasonable approximation, which we use and test. Cramer (1977) asked whether a baseball batter who is clutch in one season stays clutch in the next and found that largely he does not. Tennis pressure research (Cohen-Zada et al., 2017; De Paola and Scoppa, 2017) asks whether pressure changes average performance, not whether individual players differ stably in handling it. To our knowledge neither reliability testing of leverage-weighted tennis metrics nor an entropy predictor paired with such an outcome has been published. We use Spearman-Brown split-half reliability and empirical-Bayes shrinkage (Efron and Morris, 1975).
+Recursive win-probability models following Morris (1977) are standard (Klaassen and Magnus, 2003; Barnett and Clarke, 2005; Newton and Keller, 2005). Klaassen and Magnus (2001) showed that points are close enough to independent that a constant server point-win probability is a reasonable approximation, which we use and test. Cramer (1977) asked whether a baseball batter who is clutch in one season stays clutch in the next and found that largely he does not. Tennis pressure research (Cohen-Zada et al., 2017; De Paola and Scoppa, 2017) asks whether pressure changes average performance, not whether individual players differ stably in handling it. We use Spearman-Brown split-half reliability and empirical-Bayes shrinkage (Efron and Morris, 1975).
 
 ## 3. Data and methods
 
@@ -34,7 +34,7 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 
 **Shot-selection consistency.** Conditional normalized Shannon entropy measures how unpredictable a player's shot choice is given the preceding shot, from the 6-by-6 matrix (forehand and backhand by three directions) of shot-to-shot transition probabilities, scaled to [0, 1]; lower means more predictable, higher harder to guess. It is nearly uncorrelated with net-play rate, drop-shot rate, serve direction and return depth (|r| at most 0.17).
 
-**Leverage and clutch.** Leverage comes from a recursive win-probability engine with a constant server point-win probability (the chance the server wins any point; p = 0.65 primary; four sensitivity variants: p = 0.60, p = 0.70, a tiered p, and tour-specific empirical p of 0.644 ATP and 0.573 WTA). For each player and role (serve or return), the **quartile clutch score** is the point-win rate in the top leverage quartile minus the rate in the bottom quartile (Figure 2). The **leverage ratio** (LR) is the mean leverage of points won divided by that of points lost; the faithful **BLR** is (LR serve + LR return) / 2, as Tennis Abstract defines it, and the **pooled LR** applies the ratio to serve and return points together. We test career-aggregated BLR only, so the per-match BLR Tennis Abstract publishes can only be less reliable.
+**Leverage and clutch.** Leverage comes from a recursive win-probability engine with a constant server point-win probability (the chance the server wins any point; p = 0.65 primary; four sensitivity variants: p = 0.60, p = 0.70, a tiered p, and tour-specific empirical values of 0.644 ATP and 0.573 WTA). For each player and role (serve or return), the **quartile clutch score** is the point-win rate in the top leverage quartile minus the rate in the bottom quartile (Figure 2). The **leverage ratio** (LR) is the mean leverage of points won divided by that of points lost; the faithful **BLR** is (LR serve + LR return) / 2, as Tennis Abstract defines it, and the **pooled LR** applies the ratio to serve and return points together. We test career-aggregated BLR only, so the per-match BLR Tennis Abstract publishes can only be less reliable.
 
 ![How a high-leverage point and the clutch score are defined](../results/figures/leverage_explainer_figure.png)
 
@@ -48,7 +48,7 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 
 ## 4. Are clutch metrics reliable?
 
-### 4.1 Serve and return
+### 4.1 Serve, return and the pooled ratio
 
 **Table 1.** Split-half reliability (Spearman-Brown corrected): the interleaved original split, and the median and 95% range over 1,000 random balanced splits.
 
@@ -68,11 +68,9 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 
 **Could the pipeline detect real clutch?** Yes, for larger differences. Planting stable differences of known size in the real design (Figure 3, Table S15), the criterion is met at a true standard deviation of 4 points on ATP (WTA: 4 to 6), about twice the estimated serve spread and three times the return spread; for scale, ordinary serve-point win rates differ between players with a standard deviation of 3.0 points on ATP and 1.9 on WTA (Table S22). At the estimated spreads the simulation reproduces the observed reliabilities within 0.09.
 
-### 4.2 What pooling does
-
 **Pooling serve and return points into one ratio behaves differently.** On ATP it is the one typically acceptable measure (median 0.76; 93% of random splits at or above 0.70); on WTA it is 0.45 and below 0.70 in 99.6% of splits. It answers whether a player wins more of the big points overall but cannot support role-level claims, and it is reliable but not validated: it relates to general strength (r with overall point-win rate −0.22 ATP, −0.47 WTA). We found it after seeing the other results, on one tour, so it is exploratory.
 
-### 4.3 Attempted fixes
+### 4.2 Attempted fixes
 
 **No fix rescues the scores** (Tables S5, S9 to S14; summary in Table S23). A continuous leverage slope, adjustment for surface, best-of-5, match date and opponent, empirical-Bayes shrinkage and a chronological split leave serve and return reliability between 0.10 and 0.62 on both tours, none reaching 0.70.
 
@@ -82,19 +80,19 @@ Shrinkage (pulling each player's score toward the pool average in proportion to 
 
 **Break-point rates, the statistics broadcasters quote most, fare no better.** On ATP the raw rates are borderline (0.72 save, 0.73 conversion) but mostly measure general ability; the clutch-specific part is not reliable (0.34, 0.23), and on WTA even the raw rates fall below 0.70 (Table S4).
 
-### 4.4 Beyond serve and return: every shot
+### 4.3 Beyond serve and return: every shot
 
 **No outcome on any shot meets the criterion.** About two thirds of points are decided in the rally (Table S8), so Figure S1 applies the same test to the all-shot outcomes of Section 3 (Table S7). The best use every shot hit: unforced-error clutch reaches 0.60 on ATP and 0.50 on WTA, winner clutch 0.58 and 0.47, and at most 4.2% of random splits reach 0.70. Both beat return and rally-point clutch and modestly exceed serve clutch.
 
 **By shot type the forehand leads.** Forehand errors are the most reliable shot-level outcome (0.49 ATP, 0.41 WTA), backhand errors less (0.32, 0.22). Forehand winners lead again and short rallies beat long ones, but none reaches the criterion (Table S20).
 
-### 4.5 What is stable, and does it converge?
+### 4.4 What is stable, and does it converge?
 
 **Is the stable part more than ability? Partly, on ATP.** Holding the early overall rate fixed leaves the early-to-late correlation almost unchanged for rally points, errors, winners and forehand errors (partial correlations 0.29 to 0.50; Table S17). Serve narrowly misses the corrected significance bar (p = 0.010 against 0.007) and return is not stable. On ATP, how a player's errors and winners respond to pressure is a stable habit, not just ability; on WTA only winners clear the bar.
 
-**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations, one passes the multiplicity correction on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA (mean +0.11 on ATP against 0.31 for an indicator with itself; −0.03 on WTA). Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 attenuate every cross-time correlation, so a small common trait cannot be ruled out.
+**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations, one passes the multiplicity correction on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA (mean +0.11 on ATP against 0.31 for an indicator with itself). Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 attenuate every cross-time correlation, so a small common trait cannot be ruled out.
 
-### 4.6 Does clutch predict winning?
+### 4.5 Does clutch predict winning?
 
 **No: the scores do not predict deciding-set results.** We tested the scores against results they never saw: each player's deciding-set matches and tiebreak sets in tour-level matches outside the charted sample, against what the player's Elo rating (a running strength rating from match results), built without those sets, predicts (Table S18). A standard deviation of serve clutch goes with +0.5 points of deciding-set win probability on ATP [95% interval −0.7, +1.8] and −0.1 on WTA [−1.7, +1.5], indistinguishable from zero: a higher clutch score does not measurably make a player likelier to win a final set than their strength predicts, and the composite of all seven indicators does no better (+1.0 [−0.2, +2.3] on ATP).
 
@@ -108,7 +106,7 @@ If the estimated spread in serve clutch were a shift in the points of a deciding
 
 ### 5.2 What the null can and cannot rule out
 
-The bound (from equivalence tests, TOST) is the largest true correlation the data cannot rule out with 95% confidence: 0.30 means entropy would explain at most 9% of the variation in true clutch, and near 1 means nothing can be ruled out.
+The bound (an equivalence test, TOST) is the largest true correlation the data cannot rule out with 95% confidence: 0.30 means entropy would explain at most 9% of true clutch, and near 1 means nothing can be ruled out.
 
 Pools are well powered for medium effects (r of 0.3 or more) but not small ones (WTA alone, 61%; Table S3). Bounds are corrected for measurement error in both variables (Figure S2, Table S2). For ATP the claim survives, loosened: bounds of 0.28 to 0.43 across serve, return, rally points, winners and errors. For WTA they are informative only for the shot-level outcomes (0.38 to 0.41) and loose for serve, rally points and return (0.61 to 0.82; 1.82 for return at the original-split reliability; Table S16).
 
@@ -129,7 +127,7 @@ These are derived projections and descriptive uncertainty, not new hypothesis te
 | WTA return | 0.27 | 411 [128, unbounded] | 1.31† | 2.07 | not detectable |
 | WTA rally points | 0.25 | 445 [141, unbounded] | 1.06† | 1.87 | not detectable |
 
-**Data needed.** An acceptable ATP return-clutch score needs about 550 matches (interval 200 to unbounded), 7 to 8 times the median player's 74; errors and winners need 120 to 170 (Table S9).
+**Data needed.** An acceptable ATP return-clutch score needs about 550 matches (95% range 200 to unbounded, i.e. possibly far more), 7 to 8 times the median player's 74; errors and winners need 120 to 170 (Table S9).
 
 **True spread: real but small.** On serve the true standard deviation is about 2 percentage points (a player one standard deviation above average wins about 2 points more of their big serve points, relative to their small ones, than the typical player does), as large as the noise on one player's score and about 70% of the spread in ordinary ATP serving ability (Table S22); on return it is at most about 1.2 points against 1.7 to 2.1 of noise, and for WTA return the interval reaches zero; for unforced-error and winner clutch it is 0.6 to 0.8 points per shot (Table S9). Three other estimators agree, against 3.6 to 4.7 points of match-to-match variation in a player's own clutch (Tables S6, S12).
 
@@ -151,7 +149,7 @@ In short, these ratings can separate an extreme from the middle of the pool, not
 
 ## 7. Discussion
 
-**Reliability and the null.** A reliable predictor paired with an unreliable outcome gives a null whether or not a true relationship exists, so reliability must be reported before a clutch correlation is interpreted. ATP's null remains informative (at most 0.3 standard deviations of true clutch per standard deviation of entropy; Section 5.2), WTA return's does not. Our predictor covers groundstroke wing and direction only, not serve placement, net approaches or tactics. The flair narrative finds no support here; it is not refuted.
+**Reliability and the null.** A reliable predictor paired with an unreliable outcome gives a null whether or not a true relationship exists. ATP's null remains informative (at most 0.3 standard deviations of true clutch per standard deviation of entropy; Section 5.2), WTA return's does not. Our predictor covers groundstroke wing and direction only, not serve placement, net approaches or tactics. The flair narrative finds no support here; it is not refuted.
 
 ## 8. Limitations and deviations
 
@@ -166,7 +164,7 @@ In short, these ratings can separate an extreme from the middle of the pool, not
 
 Role-specific leverage-weighted clutch scores and Tennis Abstract's BLR are too unreliable to support claims about individual players, and the problem extends to every shot. The reason is size, not absence: true differences are real on serve and, on ATP, in errors, winners and forehand errors beyond ability, but about the size of the noise on one player's score. One pooled ATP ratio is a lead, not a rating: exploratory and not validated. Separately, entropy shows no detectable relation to clutch (informative for ATP, not WTA return).
 
-**For analysts, coaches and academies.** Table 2 works as a stabilisation table for tennis clutch, like the sample-size tables baseball analysts publish: roughly 150 charted matches on serve and 550 on return before a rating is worth reading. (1) *Rating:* ask for its split-half reliability (below 0.70 it is noisy) and cite a named player only with an interval that excludes the pool mean (21 of 91 ATP players on serve, 8 on return, about chance); do not call a player clutch or choke from a season of numbers. (2) *Scouting:* return clutch is the least repeatable score; the most repeatable pressure habits are shot-level, above all forehand errors and winners on ATP, and a file on them needs 120 to 200 matches and an interval. A rival's pattern entropy is no evidence that they crack under pressure. (3) *Training:* a typical ATP player faces only about 21 top-quartile serve points a match, a small, definable target; error and winner rates under pressure, the forehand first, are worth tracking within a player over time. These are readings of the results, not tested methods: the data say nothing about which tactics work under pressure, and the next study should follow players across full careers (repeatability may owe much to data volume; Table S19).
+**For analysts, coaches and academies.** Table 2 works as a stabilisation table for tennis clutch, like the sample-size tables baseball analysts publish: roughly 150 charted matches on serve and 550 on return before a rating reaches our 0.70 standard (two halves of a player's record then mostly agree on the ranking). (1) *Rating:* cite a named player's rank only with its interval, and only when the whole interval lies above or below the pool average (true for only 21 of 91 ATP players on serve and 8 on return); do not call a player clutch or choke from a season of numbers. (2) *Scouting:* return clutch is the least repeatable score; the most repeatable pressure habits are shot-level, above all forehand errors and winners on ATP, and need 120 to 200 charted matches per player and a margin of error. (3) *Training:* a typical ATP player faces only about 21 top-quartile serve points a match, a small, definable target; error and winner rates under pressure, the forehand first, are worth tracking within a player over time. These are readings of the results, not tested methods: the data say nothing about which tactics work under pressure, and the next study should follow players across full careers (repeatability may owe much to data volume; Table S19).
 
 ## References
 
@@ -188,4 +186,4 @@ Role-specific leverage-weighted clutch scores and Tennis Abstract's BLR are too 
 
 **Bugs.** Five issues are written up in `docs/` with their effects, including a shot-parsing bug that inverted hitter labels (now guarded by a parity check).
 
-**Data.** Match Charting Project (Sackmann et al.), commit `2c59eef194967e688b69e73df344184a06322cd8` (2026-05-25), CC BY-NC-SA 4.0. Raw files are checked against `DATA_MANIFEST.csv`; the README lists the commands and dated plans are in `docs/`. Section 4.6 uses Sackmann's ATP and WTA match files (CC BY-NC-SA 4.0) from an archival mirror (`Aneeshers/tennis-sackmann-archive`, commit `83733587353df8a41f2fd4f516147d5aa83f5a8d`), because the upstream repositories were no longer reachable.
+**Data.** Match Charting Project (Sackmann et al.), commit `2c59eef194967e688b69e73df344184a06322cd8` (2026-05-25), CC BY-NC-SA 4.0. Raw files are checked against `DATA_MANIFEST.csv`; the README lists the commands and dated plans are in `docs/`. Section 4.5 uses Sackmann's ATP and WTA match files (CC BY-NC-SA 4.0) from an archival mirror (`Aneeshers/tennis-sackmann-archive`, commit `83733587353df8a41f2fd4f516147d5aa83f5a8d`), because the upstream repositories were no longer reachable.
