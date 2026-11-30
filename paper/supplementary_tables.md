@@ -1,6 +1,6 @@
 # Supplementary tables
 
-Supplementary tables S1 to S23 and Figures S1 to S4 for "Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics" (SSAC 2027, Paper ID 353). Section and figure numbers refer to the paper.
+Supplementary tables S1 to S24 and Figures S1 to S4 for "Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics" (SSAC 2027, Paper ID 353). Section and figure numbers refer to the paper.
 
 
 **Table S1.** Split-half reliability on the original split with 95% CI (Spearman-Brown), and the median and 95% range over 1,000 random splits, for the quartile clutch scores and the leverage ratios.
@@ -465,6 +465,32 @@ Part 2, points and spreads in tennis terms. Top-quartile points are the serve (o
 | Adjusted for surface, best-of-5, date, opponent (Table S13) | 0.54 | 0.21 | 0.41 | 0.28 |
 | Empirical-Bayes shrinkage, original split (Table S5) | 0.59 | 0.37 | 0.62 | 0.13 |
 | Chronological split (Table S11) | 0.44 | 0.20 | 0.40 | 0.12 |
+
+**Table S24.** Provenance and dependence checks (presentation of committed outputs; `src/robustness/atp_frozen_vs_regenerated_tests.py`, `src/robustness/cluster_bootstrap_ranks.py`; no new analysis). (a) ATP correlation of conditional entropy with quartile clutch (n = 91) on the frozen clutch table (`results/atp/step3_clutch_features.csv`, whose generating script was lost) and on the table regenerated from the raw data, by leverage variant. The frozen file feeds the ATP entropy-clutch correlations of Section 5; the reliability analyses of Section 4 are recomputed from the raw data. The largest change in r is 0.0048, and the smallest p-value in either table is 0.636.
+
+| Leverage variant | Role | r, frozen table | r, regenerated | Change in r | p, frozen | p, regenerated |
+|---|---|---|---|---|---|---|
+| p60 | serve | -0.0502 | -0.0462 | +0.0040 | 0.636 | 0.664 |
+| p60 | return | -0.0314 | -0.0321 | -0.0007 | 0.768 | 0.763 |
+| p65 | serve | -0.0413 | -0.0420 | -0.0007 | 0.697 | 0.692 |
+| p65 | return | +0.0164 | +0.0189 | +0.0025 | 0.877 | 0.859 |
+| p70 | serve | -0.0471 | -0.0446 | +0.0025 | 0.658 | 0.675 |
+| p70 | return | -0.0449 | -0.0467 | -0.0018 | 0.673 | 0.660 |
+| tiered | serve | -0.0378 | -0.0381 | -0.0003 | 0.722 | 0.720 |
+| tiered | return | +0.0126 | +0.0173 | +0.0048 | 0.906 | 0.870 |
+| empirical | serve | not in frozen file | -0.0414 | n/a | n/a | 0.697 |
+| empirical | return | not in frozen file | +0.0231 | n/a | n/a | 0.828 |
+
+(b) Median width, in ranks, of the 95% rank interval under the match-clustered bootstrap used in Section 6.2 (a match with two pool players gives both the same draw count) and under a player-level bootstrap. The largest relative change in median width is 5.3%.
+
+| Tour | Measure | Median 95% rank-interval width, match-clustered | Median width, player-level | Relative change | Players whose clustered interval excludes the pool mean |
+|---|---|---|---|---|---|
+| ATP | serve | 52 | 52 | +0.0% | 21 of 91 |
+| ATP | return | 64 | 63 | +1.6% | 8 of 91 |
+| ATP | BLR | 57 | 56 | +1.8% | 18 of 91 |
+| WTA | serve | 35 | 37 | -5.3% | 7 of 55 |
+| WTA | return | 40 | 39 | +2.5% | 6 of 55 |
+| WTA | BLR | 40 | 40 | +0.1% | 8 of 55 |
 
 ![Split-half reliability of clutch outcomes on every kind of shot, by tour](../results/figures/allshots_reliability_figure.png)
 

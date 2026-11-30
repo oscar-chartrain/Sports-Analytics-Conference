@@ -24,4 +24,4 @@ The results table originally in `abstract.md` was dropped in favor of two figure
 - `results/figures/interpretation_figure.png`, Figure 4 of the paper: (a) rank intervals for the nine most charted ATP players, (b) how often a top-quartile clutch label is right (`src/figures/make_interpretation_figure.py`; no new analysis beyond Tables S21 and S22).
 - `results/figures/bootstrap_rank_figure.png`, Figure S4 (formerly Figure 3 of the paper): 95% match-level bootstrap rank intervals for every ATP player, serve and return clutch (Section 6.2).
 
-`supplementary_tables.md` holds Tables S1 to S23 cited in the paper (formerly Appendix A).
+`supplementary_tables.md` holds Tables S1 to S24 cited in the paper (formerly Appendix A).
