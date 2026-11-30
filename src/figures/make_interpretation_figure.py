@@ -103,7 +103,7 @@ def panel_b(ax):
     for s in ('top', 'right'):
         ax.spines[s].set_visible(False)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=ATP, label='ATP'), Patch(color=WTA, label='WTA')], loc='center right', bbox_to_anchor=(1.0, 0.55), fontsize=6.3, frameon=False, handlelength=1.2, borderaxespad=0.1)
+    ax.legend(handles=[Patch(color=ATP, label='ATP'), Patch(color=WTA, label='WTA')], loc='upper right', bbox_to_anchor=(1.0, 0.99), fontsize=6.3, frameon=False, handlelength=1.2, borderaxespad=0.1)
 
 
 def main():
