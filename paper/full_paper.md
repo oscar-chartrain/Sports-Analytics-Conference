@@ -1,6 +1,6 @@
 # Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics
 
-*Code, derived data and analysis plans: [repository link supplied in the submission form].*
+*Code and data: https://anonymous.4open.science/r/Sports-Analytics-Conference-4EED/*
 
 ## 1. Introduction
 

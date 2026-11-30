@@ -192,11 +192,18 @@ def build(paper_id, out_path):
             i += 1
             continue
         if line.startswith('# ') and not title_done:
-            add_par(doc, line[2:].strip(), size=18, bold=True, after=4)
-            add_par(doc, f'Track: {TRACK}', size=14, after=4)
-            add_par(doc, f'Paper ID: {paper_id}', size=11, after=11)
+            # the template centres the title, track and paper ID (title 18pt bold, track and ID 14pt)
+            add_par(doc, line[2:].strip(), size=18, bold=True, after=8, align=WD_ALIGN_PARAGRAPH.CENTER)
+            add_par(doc, f'Track: {TRACK}', size=14, after=4, align=WD_ALIGN_PARAGRAPH.CENTER)
+            add_par(doc, f'Paper ID: {paper_id}', size=14, after=8, align=WD_ALIGN_PARAGRAPH.CENTER)
             title_done = True
             i += 1
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and lines[j].startswith('*Code and data'):
+                add_par(doc, lines[j].strip(), size=10, after=11, align=WD_ALIGN_PARAGRAPH.CENTER)
+                i = j + 1
         elif line.startswith('## '):
             add_par(doc, line[3:].strip(), size=16, bold=True, after=8, before=6, keep_next=True)
             i += 1
