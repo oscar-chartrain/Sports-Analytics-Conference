@@ -59,7 +59,7 @@ them, since they're built directly from MCP data.
   ~1.1M rows / ~200MB): regeneratable from the raw data via the pipeline,
   not sensible to ship as a repo artifact.
 - `cache_*.pkl` extraction caches used by the full-pool staged driver
-  (`src/entropy_extraction_stage1.py` → `src/stage2_assemble_features.py`):
+  (`src/pipeline/entropy_extraction_stage1.py` → `src/pipeline/stage2_assemble_features.py`):
   local, disposable, regenerated on demand.
 
 **Included:**

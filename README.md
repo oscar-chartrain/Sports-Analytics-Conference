@@ -2,6 +2,8 @@
 
 Submission materials for the MIT Sloan Sports Analytics Conference (SSAC).
 
+**Status.** The full paper is [`paper/full_paper.md`](paper/full_paper.md) with supplementary Tables S1 to S24 in [`paper/supplementary_tables.md`](paper/supplementary_tables.md). The sections "The question" and "The findings" below were written for the phase-one abstract and quote reliabilities from the single interleaved split; the paper's headline numbers are medians over 1,000 random splits (paper Table 1 and Figure 1).
+
 ## The question
 
 Does a player's **shot-selection consistency**, how predictable their choice
@@ -378,8 +380,8 @@ README.md, DATA.md, DATA_MANIFEST.csv, LICENSE, requirements.txt
 src/
   core/        shared modules: notation parsing, entropy/leverage math, data loading, feature construction
   pipeline/    step1_validation, step2_entropy_pipeline, run_pipeline, and the rest of the main pipeline
-  robustness/  the 12 pre-registered checks: 10 follow-ups, plus the Applications analyses and extensions
-  figures/     the 8 export/plotting scripts
+  robustness/  the pre-registered follow-up analyses and extensions (one plan per analysis in docs/combined/)
+  figures/     the export and plotting scripts for the paper and supplement figures
   paper/       build_paper_docx.py: builds the SSAC .docx from paper/full_paper.md
 docs/
   atp/

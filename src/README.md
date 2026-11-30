@@ -11,8 +11,8 @@ core/
 pipeline/        -- step1_validation, step2_entropy_pipeline, run_pipeline,
                     rerun_primary_regression, step3_h2h_check, and the
                     disk-cached full-pool extraction/rebuild scripts
-robustness/       -- the 10 pre-registered follow-up checks
-figures/           -- the 7 export/plotting scripts
+robustness/       -- the pre-registered follow-up analyses and extensions
+figures/           -- the export and plotting scripts for the paper and supplement figures
 ```
 
 This replaced an earlier flat layout (one script per pipeline stage, no
