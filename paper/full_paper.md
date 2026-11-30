@@ -8,12 +8,12 @@ When a broadcaster says a player "raises their level on the big points," a numbe
 
 **In plain terms.** A *clutch score* is how much better a player does on the most important points than on the least important. *Reliability* asks whether a score repeats: rate players from half their matches, then again from the other half; a reliability of 0.70 or more means the two rankings mostly agree, and 0 means they agree no better than chance. An *interval* is the span of values the data cannot rule out; the wider it is, the less one number can be trusted. *Entropy* is how hard a player's shot patterns are to predict: a low-entropy player hits the same wing and direction after a given shot almost every time, a high-entropy player mixes them.
 
-**What we contribute.** To our knowledge, the first reliability audit and stabilisation table for tennis clutch metrics, from serve to shot level, with a positive control and a deciding-set test (Table 2), plus estimates of how large real clutch differences are: how many charted matches a rating needs before it can be read, and what it can and cannot say about individual players. **What we find.** In Match Charting Project data for 91 ATP and 55 WTA players, differences in clutch are small and too noisy to rate individual players.
+**What we contribute.** Before a clutch rating is interpreted it must be shown to be reliably measurable, a prerequisite that, to our knowledge, tennis analytics has not tested. We provide the first reliability audit and stabilisation table for tennis clutch metrics, from serve to shot level, with a positive control and a deciding-set test (Table 2), plus estimates of how large real clutch differences are, how many charted matches a rating needs, and what it can say about individual players. **What we find.** In Match Charting Project data for 91 ATP and 55 WTA players, differences in clutch are small and too noisy to rate individual players.
 
 - **No rating is reliable.** None reaches the 0.70 reliability criterion, whether built on serve points, return points, rally points or the errors and winners of every shot hit (Figure 1). Tennis Abstract's BLR is no better. The test is not the obstacle: differences of 4 points between players, added artificially to the real data, would pass it.
 - **Real differences are small.** About 2 points of point-win rate on serve (one standard deviation, the typical gap between a player and the average; worth 0.5 to 5 points of match-win probability), about the size of the noise on one player's score, and at most about 1.2 points on return.
 - **What is stable is specific to shots.** On ATP, errors, winners and forehand errors on high-leverage points persist from earlier to later matches beyond overall ability. But different indicators do not pick out the same players, and the scores do not predict who wins deciding sets in other matches.
-- **Named players are uncertain.** A reliable return rating would need about 550 charted matches, and Carlos Alcaraz's return-clutch rank, despite 222 charted matches, is 32 of 91 with a 95% interval of 14 to 64.
+- **Named players are uncertain.** A reliable return rating would need about 550 charted matches; Carlos Alcaraz, despite 222, ranks 32 of 91 on return clutch (95% interval 14 to 64).
 - **Entropy.** It shows no detectable relationship with clutch (on ATP a large relationship is ruled out; on WTA return nothing is).
 
 We recommend that any clutch rating be published with its own split-half reliability.
@@ -22,7 +22,7 @@ The primary question is whether these metrics can be measured reliably; a second
 
 ![Split-half reliability of the entropy predictor and every clutch outcome, ATP and WTA](../results/figures/reliability_overview_figure.png)
 
-**Figure 1.** At a glance: median split-half reliability (dot) and 95% range over 1,000 random splits (line) against the 0.70 criterion (dashed). Only entropy, the predictor (diamond, original split only), is reliably measured; the pooled ratio (hollow) is exploratory. Values: Table 1, S7, S20.
+**Figure 1.** At a glance: median split-half reliability (dot) and 95% range over 1,000 random splits (line) against the 0.70 criterion (dashed). Only entropy, the predictor (diamond, original split only), is reliably measured; the pooled ratio (hollow) is exploratory.
 
 ## 2. Related work
 
@@ -88,19 +88,19 @@ Shrinkage (pulling each player's score toward the pool average in proportion to 
 
 **Is the stable part more than ability? Partly, on ATP.** Holding the early overall rate fixed leaves the early-to-late correlation almost unchanged for rally points, errors, winners and forehand errors (partial correlations, i.e. after removing overall ability, 0.29 to 0.50; Table S17). Serve narrowly misses the significance bar adjusted for the number of tests (p = 0.010 against 0.007) and return is not stable. On ATP, how a player's errors and winners change on high-leverage points is a stable habit, not just ability; on WTA only winners clear the bar.
 
-**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations among the seven clutch scores, one passes the adjustment for many tests on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA (mean +0.11 on ATP against 0.31 for an indicator with itself). Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 weaken every cross-time correlation, so a small common trait cannot be ruled out.
+**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations among the seven clutch scores, one passes the adjustment for many tests on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA (mean +0.11 on ATP, against 0.31 for a score with itself). Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 weaken every cross-time correlation, so a small common trait cannot be ruled out.
 
 ### 4.5 Does clutch predict winning?
 
 **No: the scores do not predict deciding-set results.** We tested the scores against results they never saw: each player's deciding-set matches and tiebreak sets in tour-level matches outside the charted sample, against what the player's Elo rating (a running strength rating from match results), built without those sets, predicts (Table S18). A standard deviation of serve clutch goes with +0.5 points of deciding-set win probability on ATP [95% interval −0.7, +1.8] and −0.1 on WTA [−1.7, +1.5], indistinguishable from zero: a higher clutch score does not measurably make a player likelier to win a final set than their strength predicts, and the composite of all seven clutch scores does no better (+1.0 [−0.2, +2.3] on ATP).
 
-If the serve spread we measured carried over to deciding sets, a player one standard deviation higher would win 4.6 to 9.2 points more often on ATP (3.8 to 7.7 on WTA); the intervals above exclude that. A null cannot tell a true absence of transferable clutch from a smaller effect hidden by noise in the scores or by Elo and sample mismatch, but it rules out an effect of the size our measured spread implies. None of the 28 secondary tests passes the adjustment for many tests. Deciding-set performance itself is partly stable (split-half 0.20 ATP, 0.53 WTA): some players win deciding sets more than their strength predicts, but the clutch scores do not identify them.
+If the serve spread we measured carried over to deciding sets, a player one standard deviation higher would win 4.6 to 9.2 points more often on ATP (3.8 to 7.7 on WTA); the intervals above exclude that. A null cannot separate true absence from a smaller effect hidden by noise or by Elo and sample mismatch, but it rules out an effect of the size our measured spread implies. None of the 28 secondary tests passes the adjustment for many tests. Deciding-set performance itself is partly stable (split-half 0.20 ATP, 0.53 WTA): some players win deciding sets more than their strength predicts, but the clutch scores do not identify them.
 
 ## 5. Does shot-selection entropy predict clutch?
 
 ### 5.1 Tests
 
-**Entropy does not predict clutch on either tour.** Table S16 gives each correlation with the outcome's reliability and the corrected bound on the true correlation (Section 5.2). No correlation survives Bonferroni correction (a stricter bar when many tests are run), and the smallest nominal p, 0.056 (WTA serve), does not survive Spearman re-testing or removal of its three most influential players (both p = 0.20). The null also holds across five leverage variants, era and surface confounds, four secondary style predictors and the pooled tours (n = 146; Table S3).
+**Entropy does not predict clutch on either tour.** Table S16 gives each correlation, the outcome's reliability and the corrected bound (Section 5.2). No correlation survives Bonferroni correction (a stricter bar when many tests are run), and the smallest nominal p, 0.056 (WTA serve), does not survive Spearman re-testing or dropping its three most influential players (p = 0.20). The null also holds across five leverage variants, era and surface confounds, four secondary style predictors and the pooled tours (n = 146; Table S3).
 
 ### 5.2 What the null can and cannot rule out
 
