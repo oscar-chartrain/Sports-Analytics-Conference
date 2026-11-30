@@ -34,3 +34,6 @@ paper/submission.docx
 
 # Tour-level match results (fetched by src/robustness/fetch_tour_results.py; not committed)
 results/tour_results/*.csv
+
+# PDF export of the submission (build output, like the .docx)
+paper/submission.pdf

@@ -234,6 +234,14 @@ def build(paper_id, out_path):
     # blind review: drop the template authors' names from the file properties
     doc.core_properties.author = ''
     doc.core_properties.last_modified_by = ''
+    # fresh, neutral properties (the template's creation dates and revision count are not ours)
+    import datetime as _dt
+    doc.core_properties.created = doc.core_properties.modified = _dt.datetime.now()
+    doc.core_properties.revision = 1
+    doc.core_properties.comments = ''
+    doc.core_properties.keywords = ''
+    doc.core_properties.subject = ''
+    doc.core_properties.title = 'Shot-Selection Consistency and Clutch Performance in Tennis: A Reliability Warning for Clutch Metrics'
     doc.save(out_path)
     print(f'Wrote {out_path}')
 
