@@ -498,7 +498,7 @@ Part 2, points and spreads in tennis terms. Top-quartile points are the serve (o
 
 ![Equivalence bound on |r| by tour and role, observed versus reliability-corrected](../results/figures/disattenuation_figure.png)
 
-**Figure S2.** Equivalence bound on |r|, observed versus reliability-corrected (original-split reliabilities). WTA return's bound exceeds 1 and is uninformative.
+**Figure S2.** The largest true correlation between entropy and each clutch outcome that the data cannot rule out (equivalence bound on |r|; shorter is more informative), as observed and after correcting for the unreliability of both variables (original-split reliabilities). WTA return's bound exceeds 1 and is uninformative.
 
 ![What split-half reliability looks like: the same player's score in half A against half B of their charted matches](../results/figures/split_half_reliability_figure.png)
 

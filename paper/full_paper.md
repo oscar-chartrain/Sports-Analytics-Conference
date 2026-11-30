@@ -22,7 +22,7 @@ The primary question is whether these metrics can be measured reliably; a second
 
 ![Split-half reliability of the entropy predictor and every clutch outcome, ATP and WTA](../results/figures/reliability_overview_figure.png)
 
-**Figure 1.** At a glance: median split-half reliability (dot) and 95% range over 1,000 random splits (line) against the 0.70 criterion (dashed). Only entropy, the predictor (diamond, original split only), is reliably measured; the pooled ratio (hollow) is exploratory.
+**Figure 1.** At a glance: how reliably each measure can be measured. Dots are the median split-half reliability over 1,000 random splits of each player's matches into halves, lines the 95% range, the dashed line the 0.70 criterion (shaded: reliable). Only entropy (diamond, original split only) clears it; the pooled ratio (hollow) is exploratory.
 
 ## 2. Related work
 
@@ -38,7 +38,7 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 
 ![How a high-leverage point and the clutch score are defined](../results/figures/leverage_explainer_figure.png)
 
-**Figure 2.** What a high-leverage point is. (a) Leverage is how much winning rather than losing a point moves the server's chance of winning the match; the same score is worth more late in a close match (best of three, 65% serve-point win probability). (b) Over every ATP point in the pool, a clutch score is the win rate in the top quarter by leverage minus the rate in the bottom quarter.
+**Figure 2.** What a high-leverage point is. (a) Leverage is how much winning rather than losing a point moves the server's chance of winning the match, in percentage points (pp), here for three match situations (best of three, 65% serve-point win probability; grey: break points). (b) Leverage over every ATP point in the pool; the clutch score is the win rate on the top-quarter points (blue) minus that on the bottom-quarter points (orange).
 
 **All-shot outcomes.** Serve and return are only the first two shots of a point. We classify each point by where it ended (serve-, return- or rally-decided), attribute each shot to its hitter, and build outcomes under the same leverage quartiles: the rally-point clutch score, unforced errors and winners per shot hit, signed so that higher means better on high-leverage points, errors by forehand, backhand, slice and net-game shots, and double faults and aces per serve point (labelled R1 to R9 in the supplement), all specified before computing.
 
@@ -48,7 +48,7 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 
 ### 4.1 Serve, return and the pooled ratio
 
-**Table 1.** Split-half reliability (Spearman-Brown corrected): the alternating-by-date original split, and the median and 95% range over 1,000 random balanced splits. Entropy is recomputed in each half, on the original split only.
+**Table 1.** Split-half reliability (Spearman-Brown corrected), the correlation across players between two halves of their matches: the alternating-by-date original split, and the median and 95% range over 1,000 random balanced splits. Entropy is recomputed in each half, on the original split only. Bold: the one clutch measure whose random-split median exceeds 0.70 (the exploratory ATP pooled ratio).
 
 | Measure | ATP original | ATP random splits | WTA original | WTA random splits |
 |---|---|---|---|---|
@@ -58,13 +58,13 @@ Recursive win-probability models following Morris (1977) are standard (Klaassen 
 | BLR (faithful) | 0.460 | 0.537 [0.353, 0.664] | 0.206 | 0.294 [−0.021, 0.557] |
 | Pooled LR | 0.683 | **0.761 [0.679, 0.831]** | 0.443 | 0.449 [0.209, 0.641] |
 
-**Entropy is reliably measured on both tours; the clutch scores are not, and the problem is worst on return.** Serve, return and BLR (no better than serve) fall below 0.70 in at least 99% of random splits on both tours (Figure S3 shows the original split); Table 1 gives both the original split and the random-split medians. Thin data is not the cause: each leverage bucket holds hundreds to thousands of points per half.
+**Entropy is reliably measured on both tours; the clutch scores are not, and the problem is worst on return.** Serve, return and BLR (no better than serve) fall below 0.70 in at least 99% of random splits on both tours (Figure S3 shows the original split); Table 1 gives both the original split and the random-split medians.
 
 ![Split-half reliability against the size of a planted true difference between players](../results/figures/positive_control_figure.png)
 
-**Figure 3.** Positive control. Median reliability (line) and 95% range (band) when stable differences of known size are planted in the real design, by outcome; the hollow marker is the real data. Noise is binomial only, so the curves are upper bounds (Table S15).
+**Figure 3.** Positive control: could the test detect real differences? Stable differences of known size (horizontal axis, in percentage points between players) are added to the real design and the test re-run; lines are the median reliability, bands the 95% range, the dotted line the 0.70 criterion, and hollow markers the real data. Noise is binomial only, so the curves are upper bounds (Table S15).
 
-**Could the pipeline detect real clutch?** Yes, for larger differences. Planting stable differences of known size in the real design (Figure 3, Table S15), the criterion is met at a true standard deviation of 4 points on ATP (WTA: 4 to 6), about twice the estimated serve spread and three times the return spread; for scale, ordinary serve-point win rates differ between players with a standard deviation of 3.0 points on ATP and 1.9 on WTA (Table S22). At the estimated spreads the simulation reproduces the observed reliabilities within 0.09.
+**Could the pipeline detect real clutch?** Yes, for larger differences. In the positive control (Figure 3, Table S15) the criterion is met at a true standard deviation of 4 points on ATP (WTA: 4 to 6), about twice the estimated serve spread and three times the return spread; for scale, ordinary serve-point win rates differ between players with a standard deviation of 3.0 points on ATP and 1.9 on WTA (Table S22). At the estimated spreads the simulation reproduces the observed reliabilities within 0.09.
 
 **Pooling serve and return points into one ratio behaves differently.** On ATP it is the one typically acceptable measure (median 0.76; 93% of random splits at or above 0.70); on WTA it is 0.45 and below 0.70 in 99.6% of splits. It answers whether a player wins more of the most important points overall but cannot support role-level claims, and it is reliable but not validated: it relates to general strength (r with overall point-win rate −0.22 ATP, −0.47 WTA). We found it after seeing the other results, on one tour, so it is exploratory.
 
@@ -88,13 +88,13 @@ Shrinkage (pulling each player's score toward the pool average in proportion to 
 
 **Is the stable part more than ability? Partly, on ATP.** Holding the early overall rate fixed leaves the early-to-late correlation almost unchanged for rally points, errors, winners and forehand errors (partial correlations, i.e. after removing overall ability, 0.29 to 0.50; Table S17). Serve narrowly misses the significance bar adjusted for the number of tests (p = 0.010 against 0.007) and return is not stable. On ATP, how a player's errors and winners change on high-leverage points is a stable habit, not just ability; on WTA only winners clear the bar.
 
-**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations among the seven clutch scores, one passes the adjustment for many tests on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA (mean +0.11 on ATP, against 0.31 for a score with itself). Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 weaken every cross-time correlation, so a small common trait cannot be ruled out.
+**Do different indicators pick out the same players? Largely not.** Of 21 cross-time correlations among the seven clutch scores, one passes the adjustment for many tests on ATP (all-shot errors with forehand errors, which overlap by construction) and none on WTA. Stable differences belong to a role or a shot, not to one general trait, though stabilities of 0.1 to 0.5 weaken every cross-time correlation, so a small common trait cannot be ruled out.
 
 ### 4.5 Does clutch predict winning?
 
-**No: the scores do not predict deciding-set results.** We tested the scores against results they never saw: each player's deciding-set matches and tiebreak sets in tour-level matches outside the charted sample, against what the player's Elo rating (a running strength rating from match results), built without those sets, predicts (Table S18). A standard deviation of serve clutch goes with +0.5 points of deciding-set win probability on ATP [95% interval −0.7, +1.8] and −0.1 on WTA [−1.7, +1.5], indistinguishable from zero: a higher clutch score does not measurably make a player likelier to win a final set than their strength predicts, and the composite of all seven clutch scores does no better (+1.0 [−0.2, +2.3] on ATP).
+**No: the scores do not predict deciding-set results.** We tested the scores against results they never saw: each player's deciding-set matches and tiebreak sets in tour-level matches outside the charted sample, against what the player's Elo rating (a running strength rating), built without those sets, predicts (Table S18). A standard deviation of serve clutch goes with +0.5 points of deciding-set win probability on ATP [95% interval −0.7, +1.8] and −0.1 on WTA [−1.7, +1.5], indistinguishable from zero: a higher clutch score does not measurably make a player likelier to win a final set than their strength predicts, and the composite of all seven clutch scores does no better (+1.0 [−0.2, +2.3] on ATP).
 
-If the serve spread we measured carried over to deciding sets, a player one standard deviation higher would win 4.6 to 9.2 points more often on ATP (3.8 to 7.7 on WTA); the intervals above exclude that. A null cannot separate true absence from a smaller effect hidden by noise or by Elo and sample mismatch, but it rules out an effect of the size our measured spread implies. None of the 28 secondary tests passes the adjustment for many tests. Deciding-set performance itself is partly stable (split-half 0.20 ATP, 0.53 WTA): some players win deciding sets more than their strength predicts, but the clutch scores do not identify them.
+If the serve spread we measured carried over to deciding sets, a player one standard deviation higher would win 4.6 to 9.2 points more often on ATP (3.8 to 7.7 on WTA); the intervals above exclude that. A null cannot separate true absence from a smaller effect hidden by noise or by Elo and sample mismatch, but it rules out an effect of the size our measured spread implies. Deciding-set performance itself is partly stable (split-half 0.20 ATP, 0.53 WTA): some players win deciding sets more than their strength predicts, but the clutch scores do not identify them.
 
 ## 5. Does shot-selection entropy predict clutch?
 
@@ -104,9 +104,9 @@ If the serve spread we measured carried over to deciding sets, a player one stan
 
 ### 5.2 What the null can and cannot rule out
 
-The bound (an equivalence test, TOST) is the largest true correlation the data cannot rule out with 95% confidence: 0.30 means entropy would explain at most 9% of true clutch, and near 1 means nothing can be ruled out.
+The bound (an equivalence test, TOST) is the largest true correlation the data cannot rule out with 95% confidence: 0.30 means entropy would explain at most 9% of true clutch, near 1 that nothing can be ruled out.
 
-Pools are well powered (likely to detect a real effect) for medium effects (correlation r of 0.3 or more) but not small ones (WTA alone, 61%; Table S3). Bounds are corrected for measurement error in both variables (Figure S2, Table S2). For ATP the claim survives, loosened: bounds of 0.28 to 0.43 across serve, return, rally points, winners and errors. For WTA they are informative only for the shot-level outcomes (0.38 to 0.41) and loose for serve, rally points and return (0.61 to 0.82, up to 1.82; Table S16).
+Pools are well powered (likely to detect a real effect) for medium effects (correlation r of 0.3 or more) but not small ones (WTA alone, 61%; Table S3). Bounds are corrected for measurement error (Figure S2, Table S2). For ATP the claim survives, loosened: bounds of 0.28 to 0.43 across serve, return, rally points, winners and errors. For WTA they are informative only for the shot-level outcomes (0.38 to 0.41) and loose for serve, rally points and return (0.61 to 0.82; Table S16).
 
 ## 6. What the unreliability means in practice
 
@@ -114,7 +114,7 @@ Pools are well powered (likely to detect a real effect) for medium effects (corr
 
 These are derived projections and descriptive uncertainty, not new hypothesis tests. If a measure has full-length reliability ρ, the Spearman-Brown prophecy gives the multiple of data needed to reach a target ρ\*: k = ρ\*(1 − ρ) / (ρ(1 − ρ\*)), applied to each tour's median charted matches (ATP 74, WTA 64). A variance decomposition (splitting differences between players into real differences and noise) gives the standard deviation of players' true clutch scores, to compare with the typical standard error on one player's score (Table 2).
 
-**Table 2.** What the reliability means. Matches needed reach reliability 0.70 (the range comes from the reliability's 95% range; "unbounded": lower limit zero or negative). True SD is the standard deviation across players of true, noise-free clutch in percentage points (pp; † the interval reaches zero), noise SE the standard error, how far one player's score typically sits from its true value; the last column is one true SD times the summed leverage per match of the bottom (low end) and top (high end) quartile (Tables S6, S9).
+**Table 2.** Stabilisation table. "Matches needed" is the charted matches a rating needs to reach reliability 0.70 (range from the reliability's 95% range; "unbounded": lower limit zero or negative). True SD is the standard deviation across players of true, noise-free clutch, in percentage points (pp; † the interval reaches zero); noise SE is how far one player's score typically sits from its true value; the last column is one true SD times the summed leverage per match of the bottom (low end) and top (high end) quartile (Tables S6, S9).
 
 | Tour, role | Median reliability | Matches needed [95% range] | True SD, pp | Noise SE, pp | Match-win pp per true SD |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ These are derived projections and descriptive uncertainty, not new hypothesis te
 
 ![Rank intervals for the nine most charted ATP players and how often a top-quartile label is right](../results/figures/interpretation_figure.png)
 
-**Figure 4.** What the unreliability means for individuals. (a) 95% bootstrap rank intervals, serve and return clutch, for the nine most charted ATP players (charted matches in brackets; rank 1 is the most clutch of 91). (b) How often a player labelled top quartile truly is, by outcome and tour (projection; whiskers: 95% range of the reliability estimate), against 25% by chance and reliability 0.70 and 0.90.
+**Figure 4.** What the unreliability means for individuals. (a) Each ATP player's clutch rank (dot; 1 = most clutch of 91) with its 95% bootstrap interval (bar), for the nine most charted players (charted matches in brackets). (b) How often a player labelled top quartile on a clutch score truly belongs there (projection; whiskers: 95% range of the reliability estimate), against 25% by chance and the cases of reliability 0.70 and 0.90 (hatched).
 
 ### 6.2 How uncertain is a named player's rank?
 
@@ -161,7 +161,7 @@ In short, these ratings can separate an extreme from the middle of the pool, not
 
 Our audit finds that role-specific leverage-weighted clutch scores and Tennis Abstract's BLR are too unreliable to support claims about individual players, and the problem extends to every shot. The reason is size, not absence: true differences are real on serve and, on ATP, in errors, winners and forehand errors beyond ability, but about the size of the noise on one player's score. One pooled ATP ratio is a lead, not a rating: exploratory and not validated. Separately, entropy shows no detectable relation to clutch (on ATP a large relationship is ruled out, on WTA return it is not).
 
-**For analysts, coaches and academies.** Table 2 is a stabilisation table for tennis clutch, like the sample-size tables baseball analysts publish: roughly 150 charted matches on serve and 550 on return before a rating reaches our 0.70 standard (two halves of a player's record then mostly agree on the ranking). (1) *Rating:* cite a named player's rank only with its interval, and only when the whole interval lies above or below the pool average; do not call a player clutch or choke from a season of numbers. (2) *Scouting:* return clutch is the least repeatable score; the most repeatable high-leverage habits are shot-level, above all forehand errors and winners on ATP, and need 120 to 200 charted matches per player and a margin of error. (3) *Monitoring:* a typical ATP player faces only about 21 top-quartile serve points a match, so a within-player tracker of error and winner rates on high-leverage points, the forehand first, needs many matches (120 to 200). These are readings of the results, not tested methods: the data say nothing about which tactics work on high-leverage points, and the next study should follow players across full careers (repeatability may owe much to data volume, Table S19).
+**For analysts, coaches and academies.** Table 2 is a stabilisation table, like the sample-size tables baseball analysts publish: roughly 150 charted matches on serve and 550 on return before a rating reaches our 0.70 standard (two halves of a player's record then mostly agree on the ranking). (1) *Rating:* cite a named player's rank only with its interval, and only when the whole interval lies above or below the pool average; do not call a player clutch or choke from a season of numbers. (2) *Scouting:* return clutch is the least repeatable score; the most repeatable high-leverage habits are shot-level, above all forehand errors and winners on ATP, and need 120 to 200 charted matches per player and a margin of error. (3) *Monitoring:* a typical ATP player faces only about 21 top-quartile serve points a match, so a within-player tracker of error and winner rates on high-leverage points, the forehand first, needs many matches (120 to 200). These are readings of the results, not tested methods: the data say nothing about which tactics work on high-leverage points, and the next study should follow players across full careers (repeatability may owe much to data volume, Table S19).
 
 ## References
 
