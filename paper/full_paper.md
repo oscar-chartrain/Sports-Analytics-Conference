@@ -4,7 +4,7 @@
 
 ## 1. Introduction
 
-When a broadcaster says a player "raises their level on the big points," a number is usually behind the claim. Leverage-weighted metrics, descended from Morris's (1977) definition of a point's importance, are the standard way to produce it: weight each point by how much it moves the probability of winning the match (a break point at 5-5 in a deciding set matters far more than 40-0 on serve at 1-0 in the first), then ask whether a player wins more of the high-leverage points than the low-leverage ones. Tennis Abstract publishes such a metric, the Balanced Leverage Ratio (BLR), which compares the importance of the points a player wins with those they lose (Sackmann, Tennis Abstract), and a 2022 finalist paper at this conference (Seidl and Lucey, 2022) used leverage and momentum to find key moments in women's tennis.
+When a broadcaster says a player "raises their level on the big points," a number is usually behind the claim. Leverage-weighted metrics, descended from Morris's (1977) definition of a point's importance, are the standard way to produce it: weight each point by how much it moves the probability of winning the match (a break point at 5-5 in a deciding set matters far more than 40-0 on serve at 1-0 in the first), then ask whether a player wins more of the high-leverage points than the low-leverage ones. Tennis Abstract publishes such a metric, the Balanced Leverage Ratio (BLR), which compares the importance of the points a player wins with those they lose (Sackmann, 2019), and a 2022 finalist paper at this conference (Seidl and Lucey, 2022) used leverage and momentum to find key moments in women's tennis.
 
 **In plain terms.** A *clutch score* is how much better a player does on the most important points than on the least important. *Reliability* asks whether a score repeats: rate players from half their matches, then again from the other half; a reliability of 0.70 or more means the two rankings mostly agree, and 0 means they agree no better than chance. An *interval* is the span of values the data cannot rule out; the wider it is, the less one number can be trusted. *Entropy* is how hard a player's shot patterns are to predict: a low-entropy player hits the same wing and direction after a given shot almost every time, a high-entropy player mixes them.
 
@@ -171,12 +171,12 @@ Our audit finds that role-specific leverage-weighted clutch scores and Tennis Ab
 - De Paola, M., and Scoppa, V. (2017). Gender differences in reaction to psychological pressure: Evidence from tennis players. *European Journal of Work and Organizational Psychology*, 26(3), 444-456.
 - Efron, B., and Morris, C. (1975). Data analysis using Stein's estimator and its generalizations. *Journal of the American Statistical Association*, 70(350), 311-319.
 - Klaassen, F. J. G. M., and Magnus, J. R. (2001). Are points in tennis independent and identically distributed? Evidence from a dynamic binary panel data model. *Journal of the American Statistical Association*, 96(454), 500-509.
-- Klaassen, F., and Magnus, J. R. (2003). Forecasting the winner of a tennis match. *European Journal of Operational Research*, 148(2), 257-267.
+- Klaassen, F. J. G. M., and Magnus, J. R. (2003). Forecasting the winner of a tennis match. *European Journal of Operational Research*, 148(2), 257-267.
 - Morris, C. (1977). The most important points in tennis. In S. P. Ladany and R. E. Machol (Eds.), *Optimal Strategies in Sports* (pp. 131-140). North-Holland.
 - Newton, P. K., and Keller, J. B. (2005). Probability of winning at tennis I. Theory and data. *Studies in Applied Mathematics*, 114(3), 241-269.
 - Nunnally, J. C., and Bernstein, I. H. (1994). *Psychometric Theory* (3rd ed.). McGraw-Hill.
-- Sackmann, J. Roger Federer wasn't clutch, but he was almost clutch enough. Tennis Abstract blog (defines the Balanced Leverage Ratio). tennisabstract.com/blog/?p=3666.
-- Sackmann, J. et al. Match Charting Project. github.com/JeffSackmann/tennis_MatchChartingProject (CC BY-NC-SA 4.0).
+- Sackmann, J. (2019). Roger Federer wasn't clutch, but he was almost clutch enough. Tennis Abstract blog, July 2019 (defines the Balanced Leverage Ratio). tennisabstract.com/blog/?p=3666.
+- Sackmann, J. et al. Match Charting Project, data pinned at commit 2c59eef (2026-05-25). github.com/JeffSackmann/tennis_MatchChartingProject (CC BY-NC-SA 4.0).
 - Seidl, R., and Lucey, P. (2022). Live counter-factual analysis in women's tennis using automatic key-moment detection. MIT Sloan Sports Analytics Conference (Stats Perform).
 
 ## Appendix: Disclosures, data and reproduction
