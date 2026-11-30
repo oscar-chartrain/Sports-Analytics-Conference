@@ -186,6 +186,7 @@ def build(paper_id, out_path):
 
     i = 0
     title_done = False
+    in_refs = False
     while i < len(lines):
         line = lines[i].rstrip()
         if not line.strip():
@@ -205,6 +206,7 @@ def build(paper_id, out_path):
                 add_par(doc, lines[j].strip(), size=10, after=11, align=WD_ALIGN_PARAGRAPH.CENTER)
                 i = j + 1
         elif line.startswith('## '):
+            in_refs = line[3:].strip() == 'References'
             add_par(doc, line[3:].strip(), size=16, bold=True, after=8, before=6, keep_next=True)
             i += 1
         elif line.startswith('### '):
@@ -222,6 +224,12 @@ def build(paper_id, out_path):
                     rows.append(cells)
                 i += 1
             add_table(doc, rows)
+        elif re.match(r'^- ', line) and in_refs:
+            # reference list as in the template: plain justified entries, hanging indent, no bullets
+            par = add_par(doc, line[2:], size=11, after=4, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+            par.paragraph_format.left_indent = Inches(0.3)
+            par.paragraph_format.first_line_indent = Inches(-0.3)
+            i += 1
         elif re.match(r'^- ', line):
             add_list_item(doc, line[2:], '•')
             i += 1
